@@ -20,16 +20,12 @@
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+
 </head>
-
 <body>
-
     <!-- Shop Detail Start -->
     <div class="container-fluid pb-5">
         <div class="row px-xl-5">
@@ -42,6 +38,7 @@
             
             $p1 = $_GET['id'];
             $pid = "";
+            $cid = "";
             $pname = "";
             $pdesc  = "";
             $pprice1 = "";
@@ -59,6 +56,7 @@
                     $pdesc=$row["pdesc"];
                     $pprice1=$row["pprice1"];
                     $pprice2=$row["pprice2"];
+                    $cid = $row["cid"];
             ?>
             <div class="col-lg-5 mb-30">
                 <div id="product-carousel" class="carousel slide" data-ride="carousel">
@@ -89,68 +87,52 @@
                             <small class="far fa-star"></small>
                         </div>
                     </div>
-                    <h3 class="font-weight-semi-bold mb-4"><?php echo $pprice1 ?></h3>
+                    <h3 class="font-weight-semi-bold mb-4">₹<?php echo $pprice1 ?></h3>
                     <p class="mb-4"><?php echo $pdesc ?></p>
-                    <!-- <div class="d-flex mb-3">
-                        <strong class="text-dark mr-3">Sizes:</strong>
-                        <form>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="size-1" name="size">
-                                <label class="custom-control-label" for="size-1">XS</label>
-                            </div>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="size-2" name="size">
-                                <label class="custom-control-label" for="size-2">S</label>
-                            </div>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="size-3" name="size">
-                                <label class="custom-control-label" for="size-3">M</label>
-                            </div>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="size-4" name="size">
-                                <label class="custom-control-label" for="size-4">L</label>
-                            </div>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="size-5" name="size">
-                                <label class="custom-control-label" for="size-5">XL</label>
-                            </div>
-                        </form>
-                    </div> -->
-                    <!-- <div class="d-flex mb-4">
-                        <strong class="text-dark mr-3">Colors:</strong>
-                        <form>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="color-1" name="color">
-                                <label class="custom-control-label" for="color-1">Black</label>
-                            </div>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="color-2" name="color">
-                                <label class="custom-control-label" for="color-2">White</label>
-                            </div>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="color-3" name="color">
-                                <label class="custom-control-label" for="color-3">Red</label>
-                            </div>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="color-4" name="color">
-                                <label class="custom-control-label" for="color-4">Blue</label>
-                            </div>
-                            <div class="custom-control custom-radio custom-control-inline">
-                                <input type="radio" class="custom-control-input" id="color-5" name="color">
-                                <label class="custom-control-label" for="color-5">Green</label>
-                            </div>
-                        </form>
-                    </div> -->
-                    <form method="post" action="addtocart.php">
-                        <div class="d-flex align-items-center mb-4 pt-2">
-                            
-                            <input type="hidden" name="pqty" class="form-control bg-secondary border-0 text-center" value="1">
-                            <input type="hidden" name="price1" value="<?php echo $pprice1 ?>">
-                            <input type="hidden" name="pid" value="<?php echo $pid ?>">
-                            
-                            <input type="submit" class="btn btn-primary px-3" value="Add To Cart"></i></input>
-                    </form>
-                    </div> 
+                    <div class="d-flex mb-3">
+                    <?php 
+                    $cloth_categories = [1, 21, 22]; 
+                    ?>
+
+                    <?php if(in_array($cid, $cloth_categories)) { ?>
+
+                    <strong class="text-dark mr-3">Sizes:</strong>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" id="size-xs" name="size" value="XS" required>
+                        <label class="custom-control-label" for="size-xs">XS</label>
+                    </div>
+
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" id="size-s" name="size" value="S" required>
+                        <label class="custom-control-label" for="size-s">S</label>
+                    </div>
+
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" id="size-m" name="size" value="M">
+                        <label class="custom-control-label" for="size-m">M</label>
+                    </div>
+
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" id="size-l" name="size" value="L">
+                        <label class="custom-control-label" for="size-l">L</label>
+                    </div>
+
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" id="size-xl" name="size" value="XL">
+                        <label class="custom-control-label" for="size-xl">XL</label>
+                    </div>
+                </div>
+            <?php } ?>
+                <form method="post" action="addtocart.php">
+                    <div class="d-flex align-items-center mb-4 pt-2">
+                        
+                        <input type="hidden" name="pqty" class="form-control bg-secondary border-0 text-center" value="1">
+                        <input type="hidden" name="price1" value="<?php echo $pprice1 ?>">
+                        <input type="hidden" name="pid" value="<?php echo $pid ?>">
+
+                        <input type="submit" class="btn btn-primary px-3" value="Add To Cart"></i></input>
+                </form>
+                </div> 
                 </div>
             </div>
         </div>

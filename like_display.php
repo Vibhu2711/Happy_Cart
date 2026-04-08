@@ -1,9 +1,11 @@
 <?php 
-    if (!isset($_SESSION['custname'])) {
-        header('Location: signin.php');
-        exit(); // THIS IS REQUIRED
-    }
     include 'header.php';
+
+    if (!isset($_SESSION['custname'])) {
+    $_SESSION['redirect_after_login'] = $_SERVER['HTTP_REFERER'];
+    header("Location: signin.php");
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,12 +26,10 @@
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
     <!-- Customized Bootstrap Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet"> 
 </head>
 <body>
     <!-- like Product Start -->
@@ -40,8 +40,6 @@
             // Create connection
             include 'conn.php';
 
-            
-            
             $sql = "SELECT * FROM res_like_master";
             $result = $conn->query($sql);
 
@@ -52,6 +50,7 @@
             ?>
             <div class="col-lg-4 col-md-6 col-sm-6 pb-1">
                 <div class="product-item bg-light mb-4">
+                    
                     <div class="product-img position-relative overflow-hidden">
                         <img class="img-fluid w-100" src="admin/pimage/<?php echo $row["pimage"]; ?>"  alt="">
                         <div class="product-action">

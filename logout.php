@@ -1,9 +1,23 @@
 <?php 
 session_start();
-unset($_SESSION['custname']);
-unset($_SESSION['custphone']);
-unset($_SESSION['custemail']);
-unset($_SESSION['custaddress']);
 
-header("location:index.php");
+// destroy session
+session_unset();
+session_destroy();
+
+// delete cookie
+if (isset($_COOKIE['sessionid'])) {
+    setcookie('sessionid', '', time() - 3600, '/');
+}
+
+// OPTIONAL: delete cart from DB
+include 'conn.php';
+$cookie = $_COOKIE['sessionid'] ?? '';
+
+if($cookie != ''){
+    $conn->query("DELETE FROM res_addtocart_master WHERE sessionid=$cookie");
+}
+
+header("Location: signin.php");
+exit();
 ?>

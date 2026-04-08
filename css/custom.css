@@ -1,0 +1,131 @@
+/* custom.css */
+
+/* ===== GLOBAL ===== */
+body {
+    background-color: #eaeded;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: #131921;
+}
+
+.navbar .form-control {
+    border-radius: 0;
+}
+
+.navbar .btn {
+    background-color: #febd69;
+    border: none;
+}
+
+/* ===== CATEGORY ===== */
+
+.category-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* IMPORTANT FIX */
+.category-img {
+    height: 180px;   /* fixed height */
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.product-img {
+    height: 200px;
+    object-fit: contain;
+}
+
+/* ===== PRICE ===== */
+.price {
+    color: #b12704;
+    font-weight: bold;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: gray;
+    font-size: 14px;
+}
+
+/* ===== BUTTON ===== */
+.btn-cart {
+    background: #ffd814;
+    border: none;
+    width: 100%;
+}
+
+.btn-cart:hover {
+    background: #f7ca00;
+}
+
+/* ===== SECTION ===== */
+.section-title {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* PRODUCT GRID FIX */
+.product-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transform: translateY(-5px);
+}
+
+/* IMAGE FIX */
+.product-img {
+    height: 200px;
+    object-fit: contain;
+}
+
+/* PRICE */
+.price {
+    color: #b12704;
+    font-weight: bold;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: gray;
+    font-size: 14px;
+}
+
+/* BUTTON */
+.btn-cart {
+    background: #ffd814;
+    border: none;
+    font-size: 14px;
+}
+
+.btn-cart:hover {
+    background: #f7ca00;
+}

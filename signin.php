@@ -20,12 +20,10 @@
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
     <!-- Customized Bootstrap Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
 
     <link rel="shortcut icon" href="favicon.ico" />
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -51,19 +49,28 @@
                             }
                             unset($_SESSION['msg1']);
                             ?>
+
                         <div class="control-group">
-                            <input name="phone" type="phone" class="form-control" id="Mobile" placeholder="Your Mobile"
-                                required="required" data-validation-required-message="Please enter a mobile no" />
+                            <input name="phone" type="text" class="form-control" id="Mobile" 
+                            placeholder="Your Mobile"
+                            required
+                            pattern="[6-9]{1}[0-9]{9}"
+                            title="Mobile number must be 10 digits and start with 6, 7, 8, or 9" />
                             <p class="help-block text-danger"></p>
                         </div>
+
                         <div class="control-group">
-                            <input name="password" type="password" class="form-control" id="password" placeholder="Your password"
-                                required="required" data-validation-required-message="Please enter a password" />
+                            <input name="password" type="password" class="form-control" id="password" 
+                            placeholder="Your password"
+                            required
+                            minlength="8"
+                            title="Password must be at least 8 characters" />
                             <p class="help-block text-danger"></p>
                         </div>
+
                         <div class="control-group">
-					        <div class="g-recaptcha" data-sitekey="6LdsXfQdAAAAAPT4IhSJeLzBckWDaofUwoGX8puw"></div>
-				        </div>
+					        <div class="g-recaptcha" data-sitekey="6Lfv950sAAAAAPLGseF-KGwkZgGACGX7YpSsE7to"></div>
+				        </div>  
                         <div class="control-group">
                             <div class="form-group">
                                 <a href="forgot.php">forget Password?</a>
@@ -89,6 +96,28 @@
     </div>
     <!-- sign-in End -->
 </body>
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+
+    let phone = document.getElementById("Mobile").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    let phoneRegex = /^[6-9]\d{9}$/;
+
+    if (!phoneRegex.test(phone)) {
+        alert("Mobile number must be 10 digits and start with 6, 7, 8, or 9");
+        e.preventDefault();
+        return;
+    }
+
+    if (password.length < 8) {
+        alert("Password must be at least 8 characters");
+        e.preventDefault();
+        return;
+    }
+
+});
+</script>
 </html>
 <?php
     include 'footer.php';

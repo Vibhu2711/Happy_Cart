@@ -23,10 +23,11 @@ if (!isset($_COOKIE['sessionid'])) {
 $pid    = $_POST['pid'];
 $pqty   = $_POST['pqty'];
 $price  = $_POST['price1'];
+$size   = $_POST['size'];
 
 /* CHECK CART */
 $sql = "SELECT * FROM res_addtocart_master 
-        WHERE pid='$pid' AND sessionid='$sid'";
+        WHERE pid='$pid' AND  size='$size' AND sessionid='$sid'";
 $result = $conn->query($sql);
 
 if ($result->num_rows > 0) {
@@ -37,14 +38,14 @@ if ($result->num_rows > 0) {
     $conn->query(
         "UPDATE res_addtocart_master 
          SET pquantity='$newqty', pamout='$amount'
-         WHERE pid='$pid' AND sessionid='$sid'"
+         WHERE pid='$pid' AND sessionid='$sid' AND size='$size'"
     );
 } else {
     $amount = $pqty * $price;
     $conn->query(
         "INSERT INTO res_addtocart_master
-        (sessionid, pid, pquantity, pprice1, pamout)
-        VALUES ('$sid','$pid','$pqty','$price','$amount')"
+        (sessionid, pid, pquantity, pprice1, pamout, size)
+        VALUES ('$sid','$pid','$pqty','$price','$amount', '$size')"
     );
 }
 

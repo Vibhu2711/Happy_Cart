@@ -20,10 +20,6 @@
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
 </head>
@@ -144,14 +140,6 @@
                 </table>
             </div>
             <div class="col-lg-4">
-                <form class="mb-30" action="">
-                    <div class="input-group">
-                        <input type="text" class="form-control border-0 p-4" placeholder="Coupon Code">
-                        <div class="input-group-append">
-                            <button class="btn btn-primary">Apply Coupon</button>
-                        </div>
-                    </div>
-                </form>
                 <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Order Total</span></h5>
                 <div class="bg-light p-30 mb-5">
                     <div class="border-bottom pb-2">
@@ -202,7 +190,7 @@
                         <div class="row">
                             <div class="col-md-6 form-group">
                                 <label>Name</label>
-                                <input class="form-control" type="text" name="name" placeholder="John" required>
+                                <input class="form-control" type="text" name="name" placeholder="Zala Vaiabhavi" required>
                             </div>
                             <div class="col-md-6 form-group">
                                 <label>E-mail</label>
@@ -223,12 +211,12 @@
                 <div class="mb-5">
                     <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Payment</span></h5>
                     <div class="bg-light p-30">
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <div class="custom-control custom-radio">
                                 <input type="radio" class="custom-control-input" name="payment" value="UPI" id="upi">
                                 <label class="custom-control-label" for="upi">UPI</label>
                             </div>
-                        </div>
+                        </div> -->
 
                         <div class="form-group">
                             <div class="custom-control custom-radio">
